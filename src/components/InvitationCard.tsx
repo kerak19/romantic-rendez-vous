@@ -24,7 +24,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
       {
         icon: FilmSlate,
         title: 'Zaproszenie do kina',
-        description: 'Głos Hind Rajab albo Kopnęłabym cię, gdybym mogła',
+        description: 'Głos Hind Rajab (25.02 19:15) albo Kopnęłabym cię, gdybym mogła (26.02 17:00)',
         image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop'
       },
       {
@@ -55,7 +55,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
       {
         icon: FilmSlate,
         title: 'Kino',
-        description: 'Głos Hind Rajab albo Kopnęłabym cię, gdybym mogła',
+        description: 'Głos Hind Rajab (25.02 19:15) albo Kopnęłabym cię, gdybym mogła (26.02 17:00)',
         image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop'
       },
       {
@@ -127,7 +127,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
                 <div className="text-center mb-8">
                   <Heart size={48} weight="duotone" className="text-primary mx-auto mb-4" />
                   <h2 className="text-2xl md:text-3xl font-semibold text-primary mb-2">
-                    Twoje Zaproszenie
+                    Zaproszenie
                   </h2>
                   <p className="text-muted-foreground">Czas tylko dla nas</p>
                 </div>
@@ -166,18 +166,6 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
                     )
                   })}
                 </div>
-
-                <motion.button
-                  onClick={handleToggle}
-                  className="mt-8 w-full py-3 px-6 bg-accent text-accent-foreground rounded-lg font-medium transition-all duration-200 hover:shadow-md"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.8 }}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Zamknij
-                </motion.button>
               </div>
             </Card>
           </motion.div>
