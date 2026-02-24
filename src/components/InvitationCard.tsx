@@ -48,6 +48,11 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: GameController,
         title: 'Film, planszówka albo gra',
         description: 'Wybrane przez Pypcię',
+        games: [
+          { name: 'Overcooked', image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&h=200&fit=crop' },
+          { name: 'Split Fiction', image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=200&fit=crop' },
+          { name: 'Titanic', image: 'https://images.unsplash.com/photo-1574267432644-f304a4c3078e?w=300&h=200&fit=crop' }
+        ]
       }
     ]
   } : {
@@ -79,6 +84,11 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: GameController,
         title: 'Film, planszówka lub gra',
         description: 'Wybór Pypci',
+        games: [
+          { name: 'Overcooked', image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&h=200&fit=crop' },
+          { name: 'Split Fiction', image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=200&fit=crop' },
+          { name: 'Titanic', image: 'https://images.unsplash.com/photo-1574267432644-f304a4c3078e?w=300&h=200&fit=crop' }
+        ]
       }
     ]
   }
@@ -161,6 +171,25 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
                             alt={item.title}
                             className="w-full h-48 object-cover rounded-lg"
                           />
+                        )}
+                        {item.games && (
+                          <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.3 + index * 0.1 + 0.2 }}
+                            className="grid grid-cols-3 gap-2"
+                          >
+                            {item.games.map((game, gameIndex) => (
+                              <div key={gameIndex} className="space-y-1">
+                                <img
+                                  src={game.image}
+                                  alt={game.name}
+                                  className="w-full h-20 object-cover rounded-md"
+                                />
+                                <p className="text-xs text-center text-muted-foreground">{game.name}</p>
+                              </div>
+                            ))}
+                          </motion.div>
                         )}
                       </motion.div>
                     )
