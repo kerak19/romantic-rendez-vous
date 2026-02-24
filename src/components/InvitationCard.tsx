@@ -54,13 +54,13 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: HandHeart,
         title: '45-minutowy masaż w domu',
         description: 'Czas na relaks',
-        images: ['https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=120&h=80&fit=crop']
+        images: ['https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&h=300&fit=crop&q=80']
       },
       {
         icon: ForkKnife,
         title: 'Dobre jedzenie',
         description: 'Może krewetki?',
-        images: ['https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=120&h=80&fit=crop']
+        images: ['https://images.unsplash.com/photo-1633504581786-316c8002b1b2?w=400&h=300&fit=crop&q=80']
       },
       {
         icon: GameController,
@@ -87,13 +87,13 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: HandHeart,
         title: '45 minut domowego masażu',
         description: 'Czas dla Ciebie',
-        images: ['https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=120&h=80&fit=crop']
+        images: ['https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&h=300&fit=crop&q=80']
       },
       {
         icon: ForkKnife,
         title: 'Wspólny posiłek',
         description: 'Na przykład krewetki',
-        images: ['https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=120&h=80&fit=crop']
+        images: ['https://images.unsplash.com/photo-1633504581786-316c8002b1b2?w=400&h=300&fit=crop&q=80']
       },
       {
         icon: GameController,
