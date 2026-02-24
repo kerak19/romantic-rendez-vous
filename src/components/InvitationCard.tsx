@@ -25,7 +25,6 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: FilmSlate,
         title: 'Zaproszenie do kina',
         description: 'Głos Hind Rajab (25.02 19:15) albo Kopnęłabym cię, gdybym mogła (26.02 17:00)',
-        image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop'
       },
       {
         icon: Path,
@@ -36,23 +35,16 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: HandHeart,
         title: '45-minutowy masaż w domu',
         description: 'Czas na relaks',
-        image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=400&fit=crop'
       },
       {
         icon: ForkKnife,
         title: 'Dobre jedzenie',
         description: 'Może krewetki?',
-        image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=400&fit=crop'
       },
       {
         icon: GameController,
         title: 'Film, planszówka albo gra',
         description: 'Wybrane przez Pypcię',
-        games: [
-          { name: 'Overcooked', image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&h=200&fit=crop' },
-          { name: 'Split Fiction', image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=200&fit=crop' },
-          { name: 'Titanic', image: 'https://images.unsplash.com/photo-1574267432644-f304a4c3078e?w=300&h=200&fit=crop' }
-        ]
       }
     ]
   } : {
@@ -61,7 +53,6 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: FilmSlate,
         title: 'Kino',
         description: 'Głos Hind Rajab (25.02 19:15) albo Kopnęłabym cię, gdybym mogła (26.02 17:00)',
-        image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop'
       },
       {
         icon: Path,
@@ -72,23 +63,16 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: HandHeart,
         title: '45 minut domowego masażu',
         description: 'Czas dla Ciebie',
-        image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=400&fit=crop'
       },
       {
         icon: ForkKnife,
         title: 'Wspólny posiłek',
         description: 'Na przykład krewetki',
-        image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=400&fit=crop'
       },
       {
         icon: GameController,
         title: 'Film, planszówka lub gra',
         description: 'Wybór Pypci',
-        games: [
-          { name: 'Overcooked', image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&h=200&fit=crop' },
-          { name: 'Split Fiction', image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=200&fit=crop' },
-          { name: 'Titanic', image: 'https://images.unsplash.com/photo-1574267432644-f304a4c3078e?w=300&h=200&fit=crop' }
-        ]
       }
     ]
   }
@@ -151,7 +135,6 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 + index * 0.1 }}
-                        className="space-y-3"
                       >
                         <div className="flex items-start gap-3">
                           <div className="mt-1 flex-shrink-0">
@@ -162,35 +145,6 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
                             <p className="text-sm text-muted-foreground">{item.description}</p>
                           </div>
                         </div>
-                        {item.image && (
-                          <motion.img
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3 + index * 0.1 + 0.2 }}
-                            src={item.image}
-                            alt={item.title}
-                            className="w-full h-48 object-cover rounded-lg"
-                          />
-                        )}
-                        {item.games && (
-                          <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3 + index * 0.1 + 0.2 }}
-                            className="grid grid-cols-3 gap-2"
-                          >
-                            {item.games.map((game, gameIndex) => (
-                              <div key={gameIndex} className="space-y-1">
-                                <img
-                                  src={game.image}
-                                  alt={game.name}
-                                  className="w-full h-20 object-cover rounded-md"
-                                />
-                                <p className="text-xs text-center text-muted-foreground">{game.name}</p>
-                              </div>
-                            ))}
-                          </motion.div>
-                        )}
                       </motion.div>
                     )
                   })}
