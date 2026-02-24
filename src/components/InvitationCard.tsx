@@ -66,11 +66,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: GameController,
         title: 'Film, planszówka albo gra',
         description: 'Wybrane przez Pypcię',
-        images: [
-          'https://images.unsplash.com/photo-1611891487972-e5ea3e18e2e1?w=80&h=80&fit=crop',
-          'https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=80&h=80&fit=crop',
-          'https://images.unsplash.com/photo-1542204625-ca6c0c0e5655?w=80&h=80&fit=crop'
-        ]
+        images: []
       }
     ]
   } : {
@@ -103,11 +99,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: GameController,
         title: 'Film, planszówka lub gra',
         description: 'Wybór Pypci',
-        images: [
-          'https://images.unsplash.com/photo-1611891487972-e5ea3e18e2e1?w=80&h=80&fit=crop',
-          'https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=80&h=80&fit=crop',
-          'https://images.unsplash.com/photo-1542204625-ca6c0c0e5655?w=80&h=80&fit=crop'
-        ]
+        images: []
       }
     ]
   }
