@@ -60,7 +60,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: ForkKnife,
         title: 'Dobre jedzenie',
         description: 'Może krewetki?',
-        images: ['https://images.unsplash.com/photo-1633504581786-316c8002b1b2?w=400&h=300&fit=crop&q=80']
+        images: ['https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&h=300&fit=crop&q=80']
       },
       {
         icon: GameController,
@@ -93,7 +93,7 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: ForkKnife,
         title: 'Wspólny posiłek',
         description: 'Na przykład krewetki',
-        images: ['https://images.unsplash.com/photo-1633504581786-316c8002b1b2?w=400&h=300&fit=crop&q=80']
+        images: ['https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&h=300&fit=crop&q=80']
       },
       {
         icon: GameController,
