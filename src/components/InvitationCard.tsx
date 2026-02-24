@@ -9,12 +9,29 @@ interface InvitationCardProps {
   variant?: 'romantic' | 'neutral'
 }
 
+interface CardHeart {
+  id: number
+  x: number
+  y: number
+}
+
 export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: InvitationCardProps) {
   const [isAnimating, setIsAnimating] = useState(false)
+  const [cardHearts, setCardHearts] = useState<CardHeart[]>([])
   
   const handleToggle = () => {
     if (isAnimating) return
     setIsAnimating(true)
+    
+    const newHearts: CardHeart[] = Array.from({ length: 8 }, (_, i) => ({
+      id: Date.now() + i,
+      x: 20 + Math.random() * 60,
+      y: 40 + Math.random() * 20,
+    }))
+    
+    setCardHearts(newHearts)
+    
+    setTimeout(() => setCardHearts([]), 2000)
     setTimeout(() => setIsAnimating(false), 600)
     onToggle()
   }
@@ -25,26 +42,35 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: FilmSlate,
         title: 'Zaproszenie do kina',
         description: 'Głos Hind Rajab (25.02 19:15) albo Kopnęłabym cię, gdybym mogła (26.02 17:00)',
+        images: []
       },
       {
         icon: Path,
         title: 'Spacer we dwoje',
         description: 'Tylko Ty i ja',
+        images: []
       },
       {
         icon: HandHeart,
         title: '45-minutowy masaż w domu',
         description: 'Czas na relaks',
+        images: ['https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=120&h=80&fit=crop']
       },
       {
         icon: ForkKnife,
         title: 'Dobre jedzenie',
         description: 'Może krewetki?',
+        images: ['https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=120&h=80&fit=crop']
       },
       {
         icon: GameController,
         title: 'Film, planszówka albo gra',
         description: 'Wybrane przez Pypcię',
+        images: [
+          'https://images.unsplash.com/photo-1611891487972-e5ea3e18e2e1?w=80&h=80&fit=crop',
+          'https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=80&h=80&fit=crop',
+          'https://images.unsplash.com/photo-1542204625-ca6c0c0e5655?w=80&h=80&fit=crop'
+        ]
       }
     ]
   } : {
@@ -53,32 +79,66 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
         icon: FilmSlate,
         title: 'Kino',
         description: 'Głos Hind Rajab (25.02 19:15) albo Kopnęłabym cię, gdybym mogła (26.02 17:00)',
+        images: []
       },
       {
         icon: Path,
         title: 'Spokojny spacer',
         description: 'Na świeżym powietrzu',
+        images: []
       },
       {
         icon: HandHeart,
         title: '45 minut domowego masażu',
         description: 'Czas dla Ciebie',
+        images: ['https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=120&h=80&fit=crop']
       },
       {
         icon: ForkKnife,
         title: 'Wspólny posiłek',
         description: 'Na przykład krewetki',
+        images: ['https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=120&h=80&fit=crop']
       },
       {
         icon: GameController,
         title: 'Film, planszówka lub gra',
         description: 'Wybór Pypci',
+        images: [
+          'https://images.unsplash.com/photo-1611891487972-e5ea3e18e2e1?w=80&h=80&fit=crop',
+          'https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=80&h=80&fit=crop',
+          'https://images.unsplash.com/photo-1542204625-ca6c0c0e5655?w=80&h=80&fit=crop'
+        ]
       }
     ]
   }
 
   return (
-    <div className="w-full max-w-md mx-auto">
+    <div className="w-full max-w-md mx-auto relative">
+      {cardHearts.map((heart) => (
+        <motion.div
+          key={heart.id}
+          initial={{ 
+            x: `${heart.x}%`, 
+            y: `${heart.y}%`,
+            opacity: 0,
+            scale: 0
+          }}
+          animate={{ 
+            y: '-200%',
+            opacity: [0, 1, 1, 0],
+            scale: [0, 1, 1, 0.8],
+            rotate: [0, 15, -15, 0]
+          }}
+          transition={{ 
+            duration: 1.5,
+            ease: 'easeOut'
+          }}
+          className="absolute pointer-events-none z-50"
+        >
+          <Heart size={20} weight="fill" className="text-primary" />
+        </motion.div>
+      ))}
+      
       <AnimatePresence mode="wait">
         {!isOpen ? (
           <motion.div
@@ -143,6 +203,22 @@ export function InvitationCard({ isOpen, onToggle, variant = 'romantic' }: Invit
                           <div className="flex-1 min-w-0">
                             <h3 className="font-medium text-foreground">{item.title}</h3>
                             <p className="text-sm text-muted-foreground">{item.description}</p>
+                            {item.images.length > 0 && (
+                              <div className="flex gap-2 mt-2">
+                                {item.images.map((img, imgIndex) => (
+                                  <motion.img
+                                    key={imgIndex}
+                                    src={img}
+                                    alt=""
+                                    initial={{ opacity: 0, scale: 0.8 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ delay: 0.5 + index * 0.1 + imgIndex * 0.05 }}
+                                    className="rounded-md object-cover shadow-sm"
+                                    style={item.images.length === 1 ? { width: '120px', height: '80px' } : { width: '80px', height: '80px' }}
+                                  />
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </div>
                       </motion.div>
